@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOSKY MG 系列：临床与技术介绍</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body { font-family: 'Lato', sans-serif; background-color: #020617; color: #f8fafc; margin: 0; padding: 0; overflow: hidden; }
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+        
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            position: relative;
+            scroll-snap-align: start;
+            border-bottom: 1px solid #1e293b;
+            overflow: hidden;
+            background: radial-gradient(circle at 15% 15%, rgba(14, 165, 233, 0.05) 0%, transparent 40%);
+        }
+
+        .slide-container { 
+            scroll-snap-type: y mandatory; 
+            height: 100vh; 
+            overflow-y: scroll; 
+            scroll-behavior: smooth; 
+        }
+
+        .accent-border { border-left: 6px solid #38bdf8; padding-left: 1.5rem; }
+        .gradient-text { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .page-num { position: absolute; bottom: 1.5rem; right: 4rem; font-size: 0.875rem; color: #64748b; font-weight: bold; letter-spacing: 0.1em; }
+        
+        /* Specific Diagrams & Animations */
+        .pore-circle { stroke-dasharray: 5,5; animation: rotate 20s linear infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .toxin-flow { animation: flow 3s linear infinite; }
+        @keyframes flow { 0% { transform: translateX(-20px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateX(100px); opacity: 0; } }
+
+        .up-arrow-flow { animation: flowUp 2s infinite linear; }
+        @keyframes flowUp { 0% { transform: translateY(20px); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
+
+        /* Custom Scrollbar */
+        .slide-container::-webkit-scrollbar { width: 4px; }
+        .slide-container::-webkit-scrollbar-track { background: #020617; }
+        .slide-container::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+
+        .card { background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(12px); border: 1px solid #1e293b; border-radius: 1rem; padding: 2rem; }
+    </style>
+</head>
+<body>
+
+<div class="slide-container" id="mainContainer">
+
+    <section class="slide bg-slate-950">
+        <div class="text-center">
+            <h2 class="text-xl font-bold text-sky-500 uppercase tracking-[0.4em] mb-4">百合医疗伊比利亚</h2>
+            <h1 class="text-7xl font-bold mb-6">BIOSKY <span class="gradient-text">MG 系列</span></h1>
+            <p class="text-2xl text-slate-400 max-w-3xl mx-auto">用于心脏介入与急性细胞因子管理的大孔树脂血液灌流技术</p>
+            <div class="mt-12 h-1 w-32 bg-sky-500 mx-auto"></div>
+        </div>
+        <div class="page-num">01 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border">“清除间隙”挑战</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div>
+                    <p class="text-xl leading-relaxed mb-6">标准肾脏替代疗法（血液透析/滤过）依赖于<strong>弥散</strong>和<strong>对流</strong>。虽然对小分子溶质有效，但无法解决：</p>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-center gap-3 text-slate-300"><i class="fa-solid fa-circle-xmark text-red-500"></i> 中分子 (10 - 60 kDa)</li>
+                        <li class="flex items-center gap-3 text-slate-300"><i class="fa-solid fa-circle-xmark text-red-500"></i> 蛋白结合型尿毒症毒素 (PBUTs)</li>
+                        <li class="flex items-center gap-3 text-slate-300"><i class="fa-solid fa-circle-xmark text-red-500"></i> 疏水性炎症介质</li>
+                    </ul>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-2xl border border-slate-800">
+                    <svg viewBox="0 0 400 200" class="w-full">
+                        <text x="10" y="20" fill="#38bdf8" font-size="12">分子量 (Da)</text>
+                        <line x1="40" y1="160" x2="380" y2="160" stroke="#475569" stroke-width="2"/>
+                        <path d="M 40 40 Q 100 40 180 150" fill="none" stroke="#ef4444" stroke-width="3" />
+                        <rect x="150" y="50" width="100" height="100" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-dasharray="4"/>
+                        <text x="165" y="105" fill="#38bdf8" font-size="12" font-weight="bold">BIOSKY 区域</text>
+                        <text x="50" y="180" fill="#94a3b8" font-size="10">尿素 (60)</text>
+                        <text x="160" y="180" fill="#94a3b8" font-size="10">细胞因子 (25k)</text>
+                        <text x="300" y="180" fill="#94a3b8" font-size="10">白蛋白 (66k)</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">02 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-7xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border text-sky-400 uppercase">心脏护理中的靶向介质</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div class="bg-slate-900 p-6 rounded-xl border-t-4 border-sky-500">
+                    <h3 class="text-lg font-bold mb-3">IL-6 (21-26 kDa)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">感染性休克和急性心肌炎中血管麻痹和内皮细胞凋亡的主要驱动因素。</p>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-xl border-t-4 border-indigo-500">
+                    <h3 class="text-lg font-bold mb-3">TNF-α (17-51 kDa)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">诱导糖萼脱落和毛细血管渗漏，导致难治性低血压。</p>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-xl border-t-4 border-blue-500">
+                    <h3 class="text-lg font-bold mb-3">肌红蛋白 (17 kDa)</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">在心脏损伤期间释放；在心源性休克中具有高肾毒性。</p>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-xl border-t-4 border-rose-500">
+                    <h3 class="text-lg font-bold mb-3">IL-7 & IL-8</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed"><strong>IL-7 (17-25 kDa)</strong> 和 <strong>IL-8 (8-11 kDa)</strong> 驱动白细胞募聚和免疫信号传导。</p>
+                </div>
+                <div class="bg-slate-900 p-6 rounded-xl border-t-4 border-emerald-500">
+                    <h3 class="text-lg font-bold mb-3">AGEs</h3>
+                    <p class="text-slate-400 text-xs leading-relaxed">晚期糖基化终末产物；血管僵硬和慢性炎症的交联驱动因素。</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">03 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-900">
+        <div class="w-full max-w-6xl grid grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-5xl font-bold mb-6">MG 系列<span class="text-sky-400">优势</span></h2>
+                <ul class="space-y-6">
+                    <li class="flex gap-4">
+                        <div class="h-8 w-8 rounded-full bg-sky-500 flex items-center justify-center text-slate-900 font-bold shrink-0">1</div>
+                        <p class="text-xl"><strong>中性大孔树脂：</strong>聚苯乙烯-二乙烯苯 (PS-DVB) 基质确保在高流量下坚固的结构完整性。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="h-8 w-8 rounded-full bg-sky-500 flex items-center justify-center text-slate-900 font-bold shrink-0">2</div>
+                        <p class="text-xl"><strong>3–30 nm 孔径分布：</strong>高容量 10nm 平均通道，用于靶向细胞因子吸附。</p>
+                    </li>
+                    <li class="flex gap-4">
+                        <div class="h-8 w-8 rounded-full bg-sky-500 flex items-center justify-center text-slate-900 font-bold shrink-0">3</div>
+                        <p class="text-xl"><strong>聚乙烯吡咯烷酮 (PVP) 生物界面：</strong>亲水涂层减少摩擦和血小板活化。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="page-num">04 / 31</div>
+    </section>
+
+    <section class="slide">
+        <h2 class="text-4xl font-bold mb-12">精准吸附<span class="text-sky-400">选择性</span></h2>
+        <div class="w-full max-w-5xl flex justify-around items-center">
+            <div class="text-center">
+                <svg width="200" height="200" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#334155" stroke-width="2" class="pore-circle"/>
+                    <circle cx="50" cy="50" r="10" fill="#38bdf8" fill-opacity="0.8"/>
+                    <text x="50" y="80" text-anchor="middle" fill="#94a3b8" font-size="6">IL-6 (~3 nm)</text>
+                </svg>
+                <p class="mt-4 font-bold text-sky-400">通过 (3nm)</p>
+                <p class="text-sm text-slate-500">进入内表面</p>
+            </div>
+            <div class="text-center">
+                <div class="h-40 w-1 bg-slate-800 rounded"></div>
+                <p class="mt-4 text-2xl font-bold text-slate-600">平均 10 nm<br><span class="text-xs text-slate-500 uppercase tracking-widest">(3-30 nm 范围)</span></p>
+            </div>
+            <div class="text-center">
+                <svg width="200" height="200" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="#334155" stroke-width="2" class="pore-circle"/>
+                    <ellipse cx="50" cy="50" rx="35" ry="12" fill="#ef4444" fill-opacity="0.5" transform="rotate(45, 50, 50)"/>
+                    <text x="50" y="85" text-anchor="middle" fill="#94a3b8" font-size="6">白蛋白 (~15x4 nm)</text>
+                </svg>
+                <p class="mt-4 font-bold text-red-500">空间位阻</p>
+                <p class="text-sm text-slate-500">被阻挡 / 截留</p>
+            </div>
+        </div>
+        <div class="page-num">05 / 31</div>
+    </section>
+
+    <section class="slide bg-sky-950">
+        <div class="text-center">
+            <h3 class="text-sky-300 tracking-widest uppercase mb-4">深入探讨</h3>
+            <h2 class="text-6xl font-bold uppercase">心脏外科</h2>
+            <div class="mt-8 flex justify-center gap-4">
+                <span class="px-4 py-2 bg-sky-900 border border-sky-700 rounded-full text-sm">脓毒症</span>
+                <span class="px-4 py-2 bg-sky-900 border border-sky-700 rounded-full text-sm">ECMO 整合</span>
+                <span class="px-4 py-2 bg-sky-900 border border-sky-700 rounded-full text-sm">细胞因子风暴</span>
+            </div>
+        </div>
+        <div class="page-num">06 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border">“细胞动力学”机制</h2>
+            <div class="grid grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <div class="p-6 bg-slate-900 rounded-xl">
+                        <h3 class="text-xl font-bold text-sky-400 mb-2">组织减压</h3>
+                        <p class="text-slate-400">降低血浆细胞因子浓度产生梯度，将介质从间质组织中吸出。</p>
+                    </div>
+                    <div class="p-6 bg-slate-900 rounded-xl">
+                        <h3 class="text-xl font-bold text-indigo-400 mb-2">内皮保护</h3>
+                        <p class="text-slate-400">防止糖萼脱落，稳定血流动力学并减少水肿。</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center bg-slate-900 rounded-2xl">
+                    <svg viewBox="0 0 200 150" width="300">
+                        <rect x="20" y="20" width="60" height="100" fill="#1e293b" stroke="#475569" rx="5"/>
+                        <text x="50" y="135" text-anchor="middle" fill="#64748b" font-size="8">组织</text>
+                        <rect x="120" y="20" width="40" height="100" fill="#0f172a" stroke="#38bdf8" rx="20"/>
+                        <text x="140" y="135" text-anchor="middle" fill="#38bdf8" font-size="8">BIOSKY</text>
+                        <g class="toxin-flow"><circle cx="90" cy="50" r="2" fill="#ef4444"/><path d="M 85 50 L 115 50" stroke="#ef4444" stroke-width="1"/></g>
+                        <g class="toxin-flow" style="animation-delay: 1.5s"><circle cx="90" cy="80" r="2" fill="#ef4444"/><path d="M 85 80 L 115 80" stroke="#ef4444" stroke-width="1"/></g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">07 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border">与 ECMO 支持的协同作用</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div class="bg-slate-900 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-6 text-sky-400">技术验证</h3>
+                    <ul class="space-y-4 text-lg">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-sky-500 mt-1"></i>与 VA/VV ECMO 管路并联或串联整合。</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check-circle text-sky-500 mt-1"></i>对氧合器的压力降无显著影响。</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">案例验证</h3>
+                    <p class="text-xl text-slate-400 mb-6 italic">“在难治性 ARDS 中，经过 Biosky MG350 干预后，IL-6 水平从 >800 ng/L 降至 51.9 ng/L。”</p>
+                    <div class="flex gap-4">
+                        <div class="flex-1 p-4 bg-sky-900/20 border border-sky-800 rounded"><span class="block text-sky-400 font-bold text-2xl">93%</span><span class="text-xs text-slate-400 uppercase">IL-6 下降</span></div>
+                        <div class="flex-1 p-4 bg-indigo-900/20 border border-indigo-800 rounded"><span class="block text-indigo-400 font-bold text-2xl">稳定</span><span class="text-xs text-slate-400 uppercase">生命体征</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">08 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border">临床结果：MG350 队列</h2>
+            <p class="text-xl mb-8">对 89 名重症/危重患者的分析（Echave & Octaviano, 2023）：</p>
+            <div class="grid grid-cols-4 gap-4 mb-10">
+                <div class="p-6 bg-slate-900 rounded-xl text-center"><span class="text-sm text-slate-500 block mb-2 uppercase">CRP 降低</span><span class="text-2xl font-bold text-sky-400">显著</span></div>
+                <div class="p-6 bg-slate-900 rounded-xl text-center"><span class="text-sm text-slate-500 block mb-2 uppercase">铁蛋白</span><span class="text-2xl font-bold text-sky-400">稳定</span></div>
+                <div class="p-6 bg-slate-900 rounded-xl text-center"><span class="text-sm text-slate-500 block mb-2 uppercase">SpO2 增加</span><span class="text-2xl font-bold text-emerald-400">平均 +12%</span></div>
+                <div class="p-6 bg-slate-900 rounded-xl text-center"><span class="text-sm text-slate-500 block mb-2 uppercase">乳酸脱氢酶 (LDH)</span><span class="text-2xl font-bold text-sky-400">降低</span></div>
+            </div>
+            <div class="p-6 bg-sky-900/10 border border-sky-800/50 rounded-xl">
+                <p class="text-slate-300 italic">“该干预打破了过度炎症的恶性循环，可能缩短机械通气的时间。”</p>
+            </div>
+        </div>
+        <div class="page-num">09 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 text-center">卓越的<span class="text-sky-400">生物相容性</span></h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">PVP“隐形”接枝</h3>
+                    <p class="text-lg text-slate-300 leading-relaxed mb-6">聚乙烯吡咯烷酮 (PVP) 接枝在管壁外表面，形成<strong>水化壳</strong>。</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> 与标准树脂相比，摩擦力降低 30%。</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> 对血小板计数影响极小。</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-sky-400"></i> 蒸汽灭菌（无环氧乙烷）。</li>
+                    </ul>
+                </div>
+                <div class="flex justify-center">
+                    <div class="relative w-64 h-64">
+                        <div class="absolute inset-0 bg-sky-500 rounded-full animate-pulse opacity-20"></div>
+                        <div class="absolute inset-4 bg-slate-800 rounded-full border-4 border-sky-400 flex items-center justify-center"><span class="text-sky-600 font-bold uppercase text-xs">PS-DVB 微球</span></div>
+                        <div class="absolute inset-[-10px] border-2 border-dashed border-sky-300 rounded-full opacity-40"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">10 / 31</div>
+    </section>
+
+    <section class="slide bg-indigo-950">
+        <div class="text-center">
+            <h3 class="text-indigo-300 tracking-widest uppercase mb-4">改善预后</h3>
+            <h2 class="text-6xl font-bold uppercase">肾脏病学与慢性病护理</h2>
+            <p class="mt-4 text-indigo-300">解决尿毒症炎症和残余毒素负荷</p>
+        </div>
+        <div class="page-num">11 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border">靶向“残余综合征”</h2>
+            <div class="grid grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-indigo-400 mb-4">透析陷阱</h3>
+                    <p class="text-lg text-slate-300 mb-6">标准透析器面临“白蛋白-毒素复合物”（~67 kDa），由于其体积过大，无法通过膜孔。</p>
+                    <div class="bg-slate-900 p-6 rounded-xl border border-indigo-900">
+                        <h4 class="font-bold text-indigo-300 mb-2 uppercase text-xs">MG 系列机制：</h4>
+                        <p class="text-slate-400">高疏水亲和力使得树脂通过改变平衡状态，将毒素从白蛋白上“剥离”。</p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-900 rounded border-l-4 border-red-500"><span class="font-bold block">硫酸吲哚酚 (IS)</span><span class="text-sm text-slate-500">>90% 蛋白结合。独立的死亡率预测指标。</span></div>
+                    <div class="p-4 bg-slate-900 rounded border-l-4 border-red-500"><span class="font-bold block">对甲酚硫酸盐 (pCS)</span><span class="text-sm text-slate-500">诱导内皮细胞氧化应激。</span></div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">12 / 31</div>
+    </section>
+
+    <section class="slide">
+        <h2 class="text-4xl font-bold mb-12 uppercase">β2-M 清除性能</h2>
+        <div class="w-full max-w-5xl">
+            <div class="grid grid-cols-2 gap-16">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">β2-微球蛋白 (11.8 kDa)</h3>
+                    <p class="text-lg text-slate-300 leading-relaxed mb-6">其蓄积会导致透析相关淀粉样变性和关节病。</p>
+                    <div class="p-4 bg-indigo-900/20 border border-indigo-700 rounded-xl"><p class="text-slate-200">吸附机制独立于过滤物理学，无需置换液即可确保高清除率。</p></div>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1"><span>血液透析</span> <span class="text-red-400 uppercase text-xs">低</span></div>
+                        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden"><div class="bg-red-500 h-full w-[15%]"></div></div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex justify-between text-sm mb-1"><span>高通量透析</span> <span class="text-yellow-400 uppercase text-xs">中等</span></div>
+                        <div class="w-full bg-slate-800 h-3 rounded-full overflow-hidden"><div class="bg-yellow-500 h-full w-[45%]"></div></div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-1 font-bold text-sky-400"><span>血透 + BIOSKY MG</span> <span class="uppercase text-xs">高</span></div>
+                        <div class="w-full bg-slate-800 h-4 rounded-full overflow-hidden shadow-[0_0_10px_rgba(56,189,248,0.5)]"><div class="bg-sky-500 h-full w-[85%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">13 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-7xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border uppercase">终末期肾病 (ESRD) 症状的改善</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800 hover:border-sky-500 transition-colors">
+                    <i class="fa-solid fa-hand-dots text-4xl text-sky-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">尿毒症性瘙痒</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">清除对抗组胺药耐药的致痒物（IL-31、组胺）。</p>
+                </div>
+                <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800 hover:border-indigo-500 transition-colors">
+                    <i class="fa-solid fa-brain text-4xl text-indigo-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">尿毒症性周围神经病变</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">清除中分子神经毒素，改善神经传导。</p>
+                </div>
+                <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800 hover:border-emerald-500 transition-colors">
+                    <i class="fa-solid fa-heart-pulse text-4xl text-emerald-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">心血管钙化</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">清除 PBUTs 和中分子可减少动脉僵硬的诱因。</p>
+                </div>
+                <div class="p-8 bg-slate-900 rounded-2xl border border-slate-800 hover:border-rose-500 transition-colors">
+                    <i class="fa-solid fa-fire-flame-curved text-4xl text-rose-400 mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">血管炎症</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">吸附<strong>AGEs</strong>可减轻全身性炎症，减缓向心脏病进展的速度。</p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">14 / 31</div>
+    </section>
+
+    <section class="slide">
+       <h2 class="text-4xl font-bold mb-12 uppercase">技术性<span class="text-sky-400">孔径科学</span>分析</h2>
+        <div class="w-full max-w-5xl overflow-hidden rounded-xl border border-slate-800 shadow-2xl">
+            <table class="w-full text-left">
+                <thead class="bg-slate-900 text-sky-400 uppercase text-xs font-bold">
+                    <tr>
+                        <th class="p-4">结构参数</th>
+                        <th class="p-4">BIOSKY MG 系列</th>
+                        <th class="p-4">标准网状树脂</th>
+                        <th class="p-4 text-emerald-400">临床优势</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800 text-sm">
+                    <tr>
+                        <td class="p-4 font-bold text-slate-300">孔径分布</td>
+                        <td class="p-4">3 — 30 nm</td>
+                        <td class="p-4">狭窄 / 微孔</td>
+                        <td class="p-4 text-emerald-400 font-bold">广谱细胞因子通道</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-slate-300">平均孔径</td>
+                        <td class="p-4">10 nm</td>
+                        <td class="p-4">2 — 5 nm</td>
+                        <td class="p-4 text-emerald-400 font-bold">符合 3 倍直径法则</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-slate-300">表面基质面积</td>
+                        <td class="p-4">> 900 m²/g</td>
+                        <td class="p-4">~ 750 m²/g</td>
+                        <td class="p-4 text-emerald-400 font-bold">卓越的传质潜力</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-slate-300">总吸附面积</td>
+                        <td class="p-4">
+                            <span class="text-sky-400 font-bold">MG350:</span> 73,000 — 86,000 m²<br>
+                            <span class="text-sky-400 font-bold">MG250:</span> 40,000 — 45,000 m²
+                        </td>
+                        <td class="p-4">~ 40,000 m²</td>
+                        <td class="p-4 text-emerald-400 font-bold">最大饱和容量</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 font-bold text-slate-300">灭菌方法</td>
+                        <td class="p-4">蒸汽（高压灭菌）</td>
+                        <td class="p-4">伽马射线照射</td>
+                        <td class="p-4 text-emerald-400 font-bold">零聚合物降解</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="mt-8 p-6 bg-slate-900/60 rounded-xl border border-sky-900/30 max-w-5xl">
+            <p class="text-slate-400 text-xs italic leading-relaxed">
+                <span class="text-sky-400 font-bold uppercase mr-2">科学注释：</span> 
+                血液灌流中的吸附动力学由<strong>孔径与溶质比</strong>决定。颗粒内扩散的研究（Davankov 等，1990；Ruthven，1984）确立，孔径必须至少是靶分子直径的 <strong>3 倍</strong>，以克服空间位阻。平均孔径 < 5nm 的树脂物理上无法有效吸附大分子细胞因子（如 TNF-α），因为这些分子被阻挡在内表面区域之外。
+            </p>
+        </div>
+        <div class="page-num">15 / 31</div>
+    </section>
+
+    <section class="slide">
+        <h2 class="text-4xl font-bold mb-10 accent-border uppercase">操作规范与流程</h2>
+        <div class="grid grid-cols-2 gap-12">
+            <div class="p-6 bg-slate-900 rounded-xl">
+                <h3 class="font-bold text-sky-400 mb-4 uppercase text-xs tracking-widest">剂量 (MG350)</h3>
+                <p class="text-slate-300">每次 2-4 小时。推荐初始频率：急性细胞因子风暴病例连续 3 天每天一次。</p>
+            </div>
+            <div class="p-6 bg-slate-900 rounded-xl">
+                <h3 class="font-bold text-sky-400 mb-4 uppercase text-xs tracking-widest">抗凝</h3>
+                <p class="text-slate-300">标准普通肝素 (UFH) 或低分子肝素 (LMWH)，根据基线 APTT/ACT 目标进行调整。</p>
+            </div>
+        </div>
+        <div class="page-num">16 / 31</div>
+    </section>
+
+    <section class="slide">
+        <h2 class="text-4xl font-bold mb-10 text-center uppercase">科学基础总结</h2>
+        <div class="grid grid-cols-2 gap-8 max-w-4xl">
+            <div class="flex gap-4 items-start"><i class="fa-solid fa-atom text-sky-500 text-2xl"></i><p><strong>PS-DVB 基质：</strong>确保在高达 700 mL/min 的流速下零压缩。</p></div>
+            <div class="flex gap-4 items-start"><i class="fa-solid fa-microscope text-sky-500 text-2xl"></i><p><strong>孔径工程：</strong>选择性阈值防止大量白蛋白耗竭。</p></div>
+            <div class="flex gap-4 items-start"><i class="fa-solid fa-vial text-sky-500 text-2xl"></i><p><strong>热力学剥离：</strong>竞争性结合捕获蛋白结合型毒素。</p></div>
+            <div class="flex gap-4 items-start"><i class="fa-solid fa-user-shield text-sky-500 text-2xl"></i><p><strong>PVP 生物屏障：</strong>大幅减少蛋白质污染和凝血。</p></div>
+        </div>
+        <div class="page-num">17 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-950">
+        <div class="text-center w-full max-w-4xl">
+            <h1 class="text-5xl font-bold mb-8 gradient-text uppercase tracking-widest">第一章结论</h1>
+            <p class="text-2xl text-slate-300 leading-relaxed mb-12">
+                BIOSKY MG 系列弥补了标准体外疗法留下的“清除间隙”，为心脏介入医师和重症监护医师提供了改善病情的平台。
+            </p>
+            
+            <div class="mt-12 pt-8 border-t border-slate-800 inline-block">
+                <p class="text-xl font-bold text-sky-400 mb-2">André Ferreira</p>
+                <div class="flex flex-col gap-1 text-slate-400">
+                    <p><i class="fa-solid fa-envelope mr-2"></i> a.ferreira@baihemedical.com</p>
+                    <p><i class="fa-solid fa-phone mr-2"></i> +351 91 988 4567</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-6 w-full text-center">
+            <p class="text-sky-500 font-bold uppercase tracking-[0.3em] text-xs animate-pulse">向下滚动以获取技术部署指南</p>
+        </div>
+        <div class="page-num">18 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-900">
+        <div class="text-center">
+            <p class="text-sky-400 uppercase tracking-[0.5em] mb-4 text-xs font-bold">第二章</p>
+            <h1 class="text-7xl font-bold mb-6">技术<span class="gradient-text">指南</span></h1>
+            <p class="text-2xl text-slate-400">安装、配置与预冲操作规程</p>
+            <div class="mt-12 h-1 w-32 bg-sky-500 mx-auto rounded-full"></div>
+        </div>
+        <div class="page-num">19 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl grid grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl font-bold mb-8 border-l-8 border-sky-500 pl-6 uppercase">1. 安装方向</h2>
+                <div class="bg-slate-900/50 p-8 rounded-2xl border border-slate-800">
+                    <h3 class="text-2xl font-bold text-sky-400 mb-6 uppercase tracking-tight">垂直对齐</h3>
+                    <p class="text-lg text-slate-300 leading-relaxed mb-6">垂直安装：<strong>动脉端（进血口）在下方</strong>，<strong>静脉端（出血口）在上方</strong>。</p>
+                </div>
+            </div>
+            <div class="flex justify-center relative bg-slate-900 rounded-3xl p-12">
+                <svg width="150" height="300" viewBox="0 0 100 200">
+                    <rect x="25" y="40" width="50" height="120" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+                    <g class="up-arrow-flow"><path d="M50 160 L50 145" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></g>
+                    <text x="50" y="190" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="bold" class="uppercase">进血口（下方）</text>
+                </svg>
+            </div>
+        </div>
+        <div class="page-num">20 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border uppercase">2. 管路连接位置</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="card"><h3 class="text-2xl font-bold text-emerald-400 mb-4 uppercase">血透 / CRRT / ICU</h3><p class="text-slate-300 leading-relaxed">串联放置于透析器<strong>之前（上游）</strong>。该位置可保护次级透析膜。</p></div>
+                <div class="card"><h3 class="text-2xl font-bold text-sky-400 mb-4 uppercase">心脏外科</h3><p class="text-slate-300 leading-relaxed">通过标准鲁尔锁泵管连接至体外循环 (CPB) 管路中氧合器的侧孔。</p></div>
+            </div>
+        </div>
+        <div class="page-num">21 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-900/50">
+        <div class="text-center w-full max-w-6xl">
+            <h2 class="text-5xl font-bold mb-10 uppercase tracking-widest">五阶段预冲规程</h2>
+            <div class="grid grid-cols-5 gap-4">
+                <div class="card p-4 text-xs font-bold uppercase">阶段 1<br>冲洗</div>
+                <div class="card p-4 text-xs font-bold uppercase">阶段 2<br>肝素化</div>
+                <div class="card p-4 text-xs font-bold uppercase border-2 border-sky-500">阶段 3<br>饱和</div>
+                <div class="card p-4 text-xs font-bold uppercase">阶段 4<br>拍打排气</div>
+                <div class="card p-4 text-xs font-bold uppercase">阶段 5<br>漂洗</div>
+            </div>
+            <p class="mt-12 text-slate-400 text-xl max-w-3xl mx-auto">总液体需求：<span class="text-sky-400 font-bold">3000 mL 以上</span>，以实现彻底的树脂钝化。</p>
+        </div>
+        <div class="page-num">22 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 uppercase accent-border">阶段 1 & 2：冲洗与肝素化</h2>
+            <div class="space-y-6">
+                <div class="card border-l-8 border-sky-500"><h3 class="font-bold text-sky-400 mb-2 uppercase text-xs tracking-widest">阶段 1：置换</h3><p class="text-xl">500 mL 生理盐水/葡萄糖，以 100 mL/min 的速度排空保存液。</p></div>
+                <div class="card border-l-8 border-sky-500"><h3 class="font-bold text-sky-400 mb-2 uppercase text-xs tracking-widest">阶段 2：漂洗</h3><p class="text-xl">2500 mL 生理盐水 + 肝素（每 500mL 袋加入 1250-1875 IU）。总体积：2500 mL。</p></div>
+            </div>
+        </div>
+        <div class="page-num">23 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-4xl text-center">
+            <h2 class="text-5xl font-bold mb-10 uppercase text-sky-400">阶段 3：静态饱和</h2>
+            <div class="card border-2 border-sky-500 p-12">
+                <p class="text-2xl mb-8">以 &le; 50 mL/min 的速度泵入 500 mL 生理盐水 + 12,500 IU 肝素至充满。</p>
+                <div class="p-8 bg-sky-500/10 rounded-2xl border border-sky-500 mb-6"><p class="text-4xl font-bold text-white uppercase">等待：20 - 30 分钟</p></div>
+                <p class="text-sm text-slate-500 tracking-[0.2em] font-bold uppercase">强制性树脂孔径饱和阶段</p>
+            </div>
+        </div>
+        <div class="page-num">24 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 uppercase accent-border">阶段 4：空气管理</h2>
+            <div class="card border-l-8 border-amber-500">
+                <p class="text-2xl mb-6 font-bold uppercase text-amber-400">机械拍打</p>
+                <p class="text-lg text-slate-300 leading-relaxed">在阶段 2 和 3 期间，<strong>持续拍打灌流器</strong>以排出树脂中的微小气泡。</p>
+            </div>
+        </div>
+        <div class="page-num">25 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 uppercase accent-border">阶段 5：最终清除</h2>
+            <div class="card border-l-8 border-emerald-500">
+                <p class="text-2xl mb-6 text-emerald-400 font-bold uppercase text-xs tracking-widest">500 mL 生理盐水冲洗</p>
+                <p class="text-lg text-slate-300 leading-relaxed">在连接患者前清除高浓度肝素溶液，以防系统性推注。</p>
+            </div>
+        </div>
+        <div class="page-num">26 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 border-emerald-500 border-l-8 pl-6 uppercase text-emerald-400">最佳实践：心脏外科</h2>
+            <div class="card border-l-4 border-emerald-500">
+                <h3 class="text-2xl font-bold text-white mb-6 uppercase tracking-tight">无需额外肝素</h3>
+                <p class="text-xl text-slate-300 leading-relaxed mb-6">
+                    心脏外科患者通常具有较高的基线抗凝水平。在治疗期间无需额外肝素，以避免过度的出血风险。
+                </p>
+                <div class="p-6 bg-emerald-500/10 rounded-xl border border-emerald-500/50">
+                    <p class="text-lg text-slate-200">
+                        建议：在此类病例中，预冲程序仅使用纯生理盐水。
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="page-num">27 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-12 text-center uppercase tracking-widest">操作参数</h2>
+            <div class="grid grid-cols-3 gap-8 text-center">
+                <div class="card"><h4 class="text-xs text-slate-500 uppercase font-bold mb-2">血流量</h4><p class="text-2xl font-bold text-sky-400">180 - 200 mL/min</p></div>
+                <div class="card"><h4 class="text-xs text-slate-500 uppercase font-bold mb-2">最大压力</h4><p class="text-2xl font-bold text-sky-400">750 mmHg</p></div>
+                <div class="card"><h4 class="text-xs text-slate-500 uppercase font-bold mb-2">临床时间窗</h4><p class="text-2xl font-bold text-sky-400">6 小时</p></div>
+            </div>
+        </div>
+        <div class="page-num">28 / 31</div>
+    </section>
+
+    <section class="slide">
+        <div class="w-full max-w-6xl">
+            <h2 class="text-4xl font-bold mb-10 accent-border uppercase">抗凝：ICU/CRRT</h2>
+            <div class="grid grid-cols-2 gap-8">
+                <div class="card"><h4 class="text-sky-400 font-bold mb-4 uppercase text-xs tracking-widest">普通肝素推注</h4><p class="text-3xl font-bold text-white">62.5 - 100 <span class="text-sm">U/kg</span></p></div>
+                <div class="card"><h4 class="text-sky-400 font-bold mb-4 uppercase text-xs tracking-widest">低分子肝素</h4><p class="text-3xl font-bold text-white">5000 - 6000 <span class="text-sm">单位</span></p></div>
+            </div>
+        </div>
+        <div class="page-num">29 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-900">
+        <div class="w-full max-w-5xl">
+            <h2 class="text-4xl font-bold mb-10 text-center text-sky-400 uppercase tracking-widest">技术规格</h2>
+            <div class="card p-0 overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead class="bg-slate-950">
+                        <tr>
+                            <th class="p-4 text-sky-400 font-bold uppercase text-xs text-left">规格</th>
+                            <th class="p-4 text-sky-400 font-bold uppercase text-xs text-left">数值</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-slate-300 divide-y divide-slate-800">
+                        <tr><td class="p-4 font-bold">吸附剂体积</td><td class="p-4">350 mL</td></tr>
+                        <tr><td class="p-4 font-bold">平均孔径</td><td class="p-4">10 nm</td></tr>
+                        <tr><td class="p-4 font-bold">最大血流量</td><td class="p-4">250 – 400 mL/min</td></tr>
+                        <tr><td class="p-4 font-bold">灭菌方法</td><td class="p-4">蒸汽高压灭菌（无环氧乙烷）</td></tr>
+                        <tr><td class="p-4 font-bold">治疗持续时间</td><td class="p-4">每支灌流器最长 24 小时</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="page-num">30 / 31</div>
+    </section>
+
+    <section class="slide bg-slate-950">
+        <div class="text-center">
+            <h1 class="text-6xl font-bold mb-8 gradient-text">最终总结</h1>
+            <p class="text-2xl text-slate-400 max-w-4xl mx-auto leading-relaxed mb-16">
+                材料科学决定了临床的成功。通过精准的大孔径运用 3 倍法则，MG 系列确保了总体炎症负荷的降低。
+            </p>
+            <div class="card inline-block text-left p-12 border-sky-500/50 bg-slate-900/40">
+                <h4 class="text-xl font-bold text-white mb-6 uppercase tracking-widest">咨询与支持</h4>
+                <p class="text-3xl font-bold text-sky-400 mb-2">André Ferreira</p>
+                <p class="text-slate-400">a.ferreira@baihemedical.com</p>
+                <p class="text-slate-400">+351 91 988 4567</p>
+            </div>
+        </div>
+        <div class="page-num">31 / 31</div>
+    </section>
+
+</div>
+
+<script>
+    const container = document.getElementById('mainContainer');
+    document.addEventListener('keydown', (e) => {
+        const slideHeight = window.innerHeight;
+        if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+            container.scrollBy({ top: slideHeight, behavior: 'smooth' });
+        }
+        if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+            container.scrollBy({ top: -slideHeight, behavior: 'smooth' });
+        }
+    });
+</script>
+
+</body>
+</html>
